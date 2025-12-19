@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Список фильмов{% endblock %}
+
+{% block content %}
+<h1>Список фильмов</h1>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Поиск по названию" value="{{ request.GET.q }}">
+    <button type="submit">Найти</button>
+</form>
+
+<ul>
+    {% for film in films %}
+        <li>{{ film.title }} — {{ film.genre }} — Рейтинг: {{ film.rating }}</li>
+    {% empty %}
+        <li>Фильмов пока нет.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'film_add' %}">Добавить фильм</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Добавить/Редактировать фильм{% endblock %}
+
+{% block content %}
+<h1>Добавить/Редактировать фильм</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить</button>
+</form>
+
+<a href="{% url 'film_list' %}">Назад к списку фильмов</a>
+{% endblock %}

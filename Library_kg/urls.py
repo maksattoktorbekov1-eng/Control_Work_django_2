@@ -7,4 +7,5 @@ urlpatterns = [
     path('auth/', include('registration.urls')),   
     path('shop/', include('products.urls')),
     path('captcha/', include('captcha.urls')),     
+    path('CineBoard/', include('CineBoard.urls')),  
 ]
